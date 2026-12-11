@@ -11,7 +11,8 @@ cd "$(dirname "$0")"
 for dir in /proc/[0-9]*; do
   pid="${dir#/proc/}"
   [ "$pid" = "$$" ] && continue
-  cmd="$(tr '\0' ' ' < "$dir/cmdline" 2>/dev/null)" || continue
+  [ -r "$dir/cmdline" ] || continue
+  cmd="$(tr '\0' ' ' < "$dir/cmdline")" || continue
   case "$cmd" in
     *server.mjs*)
       set -- $cmd
