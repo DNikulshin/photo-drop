@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Photo drop</string>
+    <string name="dialog_title">Receiver address</string>
+    <string name="dialog_hint">http://192.168.1.111:4000/?t=…</string>
+    <string name="dialog_help">Paste the link from the receiver header: it carries the access token. Long-press the screen to reopen this dialog.</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="open_settings">Change address</string>
+    <string name="no_url">Set the receiver address</string>
+    <string name="offline">Receiver is not responding. Check Wi-Fi and the address.</string>
+    <string name="file_chooser">Pick a file</string>
+    <string name="language">Language</string>
+</resources>

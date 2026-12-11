@@ -1,0 +1,13 @@
+# Секреты и рантайм-состояние
+.token
+.pid
+*.log
+
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.keystore
+*.jks

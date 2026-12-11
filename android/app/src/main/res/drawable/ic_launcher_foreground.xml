@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Затвор: то же зерно, что у иконки в web-интерфейсе. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M54,30 a24,24 0 1,1 -0.1,0 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4.5"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M54,45.5 a8.5,8.5 0 1,1 -0.1,0 Z"
+        android:fillColor="#FFFFFF" />
+    <path
+        android:pathData="M54,30 L54,44 M33.2,66 L45.3,58.8 M74.8,66 L62.7,58.8"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round" />
+</vector>

@@ -1,0 +1,15 @@
+{
+  "name": "Photo drop",
+  "short_name": "Photo drop",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230d1117'/%3E%3Ccircle cx='12' cy='12' r='7' fill='none' stroke='%234fd1c5' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='12' r='2.6' fill='%234fd1c5'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

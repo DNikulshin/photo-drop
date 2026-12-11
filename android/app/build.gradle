@@ -1,0 +1,33 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'ru.dnikulshin.photodrop'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'ru.dnikulshin.photodrop'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+        // Адрес по умолчанию — пустой: приложение спросит ссылку при первом запуске.
+        buildConfigField 'String', 'DEFAULT_URL', '""'
+    }
+
+    buildFeatures { buildConfig true }
+
+    // Личная сборка: подписывается debug-ключом, чтобы APK ставился без вопросов.
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

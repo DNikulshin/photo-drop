@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Photo drop</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23000'/%3E%3Ccircle cx='12' cy='12' r='7' fill='none' stroke='%23fff' stroke-width='1.7'/%3E%3Ccircle cx='12' cy='12' r='2.4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+
+<div class="phone">
+
+  <header class="head">
+    <h1 id="title" data-i18n="title.cam">Photo drop</h1>
+    <div class="head-actions">
+      <button class="icon-btn" id="btnLang" data-i18n-aria="action.language" aria-label="Сменить язык">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.6 12h16.8M12 3.4c2.3 2.4 3.5 5.4 3.5 8.6s-1.2 6.2-3.5 8.6c-2.3-2.4-3.5-5.4-3.5-8.6S9.7 5.8 12 3.4Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      </button>
+      <button class="icon-btn" id="btnRefresh" data-i18n-aria="action.refresh" aria-label="Обновить">
+        <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.7-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="icon-btn" id="btnLink" data-i18n-aria="action.link" aria-label="Ссылка для телефона">
+        <svg viewBox="0 0 24 24"><path d="M10.5 13.5a3.6 3.6 0 0 0 5.1 0l2.6-2.6a3.6 3.6 0 1 0-5.1-5.1L11.8 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.5 10.5a3.6 3.6 0 0 0-5.1 0l-2.6 2.6a3.6 3.6 0 1 0 5.1 5.1L12.2 17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist">
+    <button class="tab is-active" data-tab="cam" role="tab" data-i18n="tab.cam">Снять</button>
+    <button class="tab" data-tab="roll" role="tab" data-i18n="tab.roll">Принято</button>
+    <button class="tab" data-tab="phone" role="tab" data-i18n="tab.phone">Телефон</button>
+    <button class="tab" data-tab="disk" role="tab" data-i18n="tab.disk">На диске</button>
+  </nav>
+
+  <main class="body" id="body">
+
+    <!-- Снять -->
+    <section class="pane" id="paneCam">
+      <div class="capture" id="capture">
+        <video id="video" playsinline muted autoplay></video>
+        <div class="capture-empty" id="camEmpty">
+          <svg viewBox="0 0 24 24" class="capture-glyph"><path d="M4 7.5h3l1.4-2h7.2L17 7.5h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          <p data-i18n="cam.off">Камера выключена</p>
+        </div>
+        <div class="flash" id="flash"></div>
+      </div>
+
+      <div class="row-actions" id="camActions">
+        <button class="pill" id="camStart" data-i18n="action.camOn">Включить камеру</button>
+        <button class="pill" id="switchCam" data-i18n="action.switchCam" hidden>Сменить</button>
+        <button class="pill" id="mirror" data-i18n="action.mirror">Зеркало</button>
+      </div>
+      <p class="note" id="camNote" data-i18n="cam.hint">Кадр уходит в папку за сегодня. На телефоне кнопка «Снять» открывает штатную камеру.</p>
+
+      <div class="list" id="recentList"></div>
+    </section>
+
+    <!-- Принято -->
+    <section class="pane is-hidden" id="paneRoll">
+      <div class="summary" id="summary">
+        <div><span id="sumFiles">0</span><small data-i18n="sum.files">файлов</small></div>
+        <div><span id="sumSize">0</span><small data-i18n="sum.size">объём</small></div>
+        <div><span id="sumLast">—</span><small data-i18n="sum.last">последний</small></div>
+      </div>
+      <div class="list" id="rollList"></div>
+      <p class="empty" id="rollEmpty" data-i18n="list.empty">Пока пусто.</p>
+    </section>
+
+    <!-- Телефон -->
+    <section class="pane is-hidden" id="panePhone">
+      <div class="card-block">
+        <p class="card-label" data-i18n="phone.head">Ссылка для телефона</p>
+        <p class="link" id="phoneUrl">—</p>
+        <button class="pill pill-wide" id="copyLink" data-i18n="action.copy">Скопировать</button>
+      </div>
+      <p class="note" data-i18n="phone.help">Один и тот же Wi-Fi.</p>
+      <div class="card-block">
+        <p class="card-label" data-i18n="phone.how">Как это устроено</p>
+        <p class="note note-tight" id="howText">—</p>
+      </div>
+    </section>
+
+    <!-- На диске -->
+    <section class="pane is-hidden" id="paneDisk">
+      <div class="card-block">
+        <p class="card-label" data-i18n="disk.head">Приёмник</p>
+        <p class="link" id="rootPath2">—</p>
+        <p class="note note-tight" data-i18n="disk.help">Папки по дням.</p>
+      </div>
+      <div class="list" id="diskList"></div>
+    </section>
+
+    <div class="queue" id="queue"></div>
+  </main>
+
+  <button class="fab" id="fab" aria-label="Снять кадр">
+    <svg viewBox="0 0 24 24" id="fabIcon"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+  </button>
+
+  <nav class="navbar">
+    <button class="nav-item is-active" data-tab="cam">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 7.5h3l1.4-2h7.2L17 7.5h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="13" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+      <span data-i18n="nav.cam">Снять</span>
+    </button>
+    <button class="nav-item" data-tab="roll">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="M4.5 17.5 9.5 13l3.5 3 2.5-2 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+      <span data-i18n="nav.roll">Принято</span>
+    </button>
+    <button class="nav-item" data-tab="phone">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.6 18.6h2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+      <span data-i18n="nav.phone">Телефон</span>
+    </button>
+    <button class="nav-item" data-tab="disk">
+      <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3.5 7.5h6l2 2.5h9v9a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1V7.5Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+      <span data-i18n="nav.disk">Диск</span>
+    </button>
+  </nav>
+</div>
+
+<div class="sheet is-hidden" id="sheet">
+  <div class="sheet-card">
+    <p class="card-label" data-i18n="phone.head">Ссылка для телефона</p>
+    <p class="link" id="sheetUrl">—</p>
+    <div class="row-actions">
+      <button class="pill pill-wide" id="sheetCopy" data-i18n="action.copy">Скопировать</button>
+      <button class="pill" id="sheetClose" data-i18n="action.close">Закрыть</button>
+    </div>
+    <p class="note note-tight" data-i18n="phone.tokenNote">Ссылка содержит токен доступа.</p>
+  </div>
+</div>
+
+<div class="viewer is-hidden" id="viewer">
+  <img id="viewerImg" alt="">
+  <div class="viewer-bar">
+    <span id="viewerName"></span>
+    <a class="pill" id="viewerOpen" href="#" target="_blank" rel="noopener" data-i18n="action.open">Открыть</a>
+    <button class="pill" id="viewerClose" data-i18n="action.close">Закрыть</button>
+  </div>
+</div>
+
+<input type="file" id="fileInput" accept="image/*,video/*" multiple hidden>
+<input type="file" id="camInput" accept="image/*" capture="environment" hidden>
+
+<script src="/i18n.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

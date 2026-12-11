@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Photo drop</string>
+    <string name="dialog_title">Адрес приёмника</string>
+    <string name="dialog_hint">http://192.168.1.111:4000/?t=…</string>
+    <string name="dialog_help">Вставь ссылку из шапки приёмника: она содержит токен доступа. Долгое нажатие по экрану открывает этот диалог снова.</string>
+    <string name="save">Сохранить</string>
+    <string name="cancel">Отмена</string>
+    <string name="open_settings">Сменить адрес</string>
+    <string name="no_url">Укажи адрес приёмника</string>
+    <string name="offline">Приёмник не отвечает. Проверь Wi-Fi и адрес.</string>
+    <string name="file_chooser">Выбери файл</string>
+    <string name="language">Язык</string>
+</resources>
